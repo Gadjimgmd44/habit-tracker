@@ -32,7 +32,7 @@ async def get_current_user(
     try:
         user_uuid = UUID(user_id)
     except (TypeError, ValueError):
-        raise credentials_exception
+        raise credentials_exception from None
 
     user = await get_user_by_id(session, user_uuid)
     if user is None:

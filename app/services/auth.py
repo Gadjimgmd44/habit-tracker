@@ -20,7 +20,7 @@ async def register_user(session: AsyncSession, user: UserCreate) -> User:
         return await create_user(session, email=user.email, hashed_password=hashed)
     except IntegrityError:
         await session.rollback()
-        raise EmailAlreadyExists(f"Email {user.email} already registered")
+        raise EmailAlreadyExists(f"Email {user.email} already registered") from None
 
 
 async def authenticate_user(

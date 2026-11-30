@@ -37,9 +37,7 @@ def calculate_display_streak(current_streak: int, today_completed: bool) -> int:
     return current_streak
 
 
-def calculate_best_streak(
-    days: list[str], log_dates: set[date], created_at: date
-) -> int:
+def calculate_best_streak(days: list[str], log_dates: set[date], created_at: date) -> int:
     if not log_dates:
         return 0
     return max(_streak_ending_at(d, days, log_dates, created_at) for d in log_dates)

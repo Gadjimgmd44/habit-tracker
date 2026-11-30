@@ -15,9 +15,7 @@ from app.services import streak as habit_streak_service
 from app.services.habit import get_habit
 
 
-async def complete_habit(
-    session: AsyncSession, habit_id: UUID, user_id: UUID
-) -> HabitLog:
+async def complete_habit(session: AsyncSession, habit_id: UUID, user_id: UUID) -> HabitLog:
     """Mark the habit as completed for today."""
     habit = await get_habit(session=session, habit_id=habit_id, user_id=user_id)
     today_date = date.today()  # noqa: DTZ011
@@ -30,17 +28,13 @@ async def complete_habit(
         session=session, completed_at=today_date, habit_id=habit_id
     )
     if existing is not None:
-        raise AlreadyCompletedException(
-            f"Habit already completed on {today_date}"
-        ) from None
+        raise AlreadyCompletedException(f"Habit already completed on {today_date}") from None
     return await habit_log_repo.create_habit_log(
         session=session, habit_id=habit_id, completed_at=today_date
     )
 
 
-async def uncomplete_habit(
-    session: AsyncSession, habit_id: UUID, user_id: UUID
-) -> None:
+async def uncomplete_habit(session: AsyncSession, habit_id: UUID, user_id: UUID) -> None:
     """Remove the completion log for today."""
     await get_habit(session=session, habit_id=habit_id, user_id=user_id)
     today_date = date.today()  # noqa: DTZ011
@@ -52,9 +46,7 @@ async def uncomplete_habit(
     await habit_log_repo.delete_log(session=session, habit_log=habit_day)
 
 
-async def get_habit_stats(
-    session: AsyncSession, habit_id: UUID, user_id: UUID
-) -> HabitStats:
+async def get_habit_stats(session: AsyncSession, habit_id: UUID, user_id: UUID) -> HabitStats:
     habit = await get_habit(session=session, habit_id=habit_id, user_id=user_id)
     logs = await habit_log_repo.get_logs_from_habit(session=session, habit_id=habit_id)
     today_date = date.today()  # noqa: DTZ011

@@ -7,9 +7,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.models.habit_log import HabitLog
 
 
-async def create_habit_log(
-    session: AsyncSession, habit_id: UUID, completed_at: date
-) -> HabitLog:
+async def create_habit_log(session: AsyncSession, habit_id: UUID, completed_at: date) -> HabitLog:
     """Create a habit completion log for the given habit and date."""
     habit_log = HabitLog(habit_id=habit_id, completed_at=completed_at)
     session.add(habit_log)
@@ -21,9 +19,7 @@ async def create_habit_log(
 async def get_logs_from_habit(session: AsyncSession, habit_id: UUID) -> list[HabitLog]:
     """Get all completion logs for a habit, newest first."""
     habit_logs = await session.scalars(
-        select(HabitLog)
-        .where(HabitLog.habit_id == habit_id)
-        .order_by(HabitLog.completed_at.desc())
+        select(HabitLog).where(HabitLog.habit_id == habit_id).order_by(HabitLog.completed_at.desc())
     )
     return list(habit_logs.all())
 
@@ -33,9 +29,7 @@ async def get_log_for_date(
 ) -> HabitLog | None:
     """Get a log for a specific habit and date."""
     habit_log = await session.scalar(
-        select(HabitLog).where(
-            HabitLog.completed_at == completed_at, HabitLog.habit_id == habit_id
-        )
+        select(HabitLog).where(HabitLog.completed_at == completed_at, HabitLog.habit_id == habit_id)
     )
     return habit_log
 

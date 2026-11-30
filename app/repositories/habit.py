@@ -31,13 +31,9 @@ async def get_habits_by_user(session: AsyncSession, user_id: UUID) -> list[Habit
     return result.all()
 
 
-async def get_habit_by_id(
-    session: AsyncSession, habit_id: UUID, user_id: UUID
-) -> Habit | None:
+async def get_habit_by_id(session: AsyncSession, habit_id: UUID, user_id: UUID) -> Habit | None:
     """Get a specific habit by its ID and user ID."""
-    return await session.scalar(
-        select(Habit).where(Habit.id == habit_id, Habit.user_id == user_id)
-    )
+    return await session.scalar(select(Habit).where(Habit.id == habit_id, Habit.user_id == user_id))
 
 
 async def update_habit(session: AsyncSession, habit: Habit, data: HabitUpdate) -> Habit:

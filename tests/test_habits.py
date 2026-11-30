@@ -77,9 +77,7 @@ async def test_delete_habit(client, auth_headers):
         headers=auth_headers,
     )
     habit_id = response_create.json()["id"]
-    response_delete = await client.delete(
-        f"/api/v1/habits/{habit_id}", headers=auth_headers
-    )
+    response_delete = await client.delete(f"/api/v1/habits/{habit_id}", headers=auth_headers)
     assert response_delete.status_code == 204
     response_get = await client.get(f"/api/v1/habits/{habit_id}", headers=auth_headers)
     assert response_get.status_code == 404
@@ -124,9 +122,7 @@ async def test_get_foreign_habit(client, auth_headers, auth_headers_2):
         headers=auth_headers,
     )
     habit_id = response_first.json()["id"]
-    response_second = await client.get(
-        f"/api/v1/habits/{habit_id}", headers=auth_headers_2
-    )
+    response_second = await client.get(f"/api/v1/habits/{habit_id}", headers=auth_headers_2)
     assert response_second.status_code == 404
 
 
@@ -160,7 +156,5 @@ async def test_delete_foreign_habit(client, auth_headers, auth_headers_2):
         headers=auth_headers,
     )
     habit_id = response_first.json()["id"]
-    response_second = await client.delete(
-        f"/api/v1/habits/{habit_id}", headers=auth_headers_2
-    )
+    response_second = await client.delete(f"/api/v1/habits/{habit_id}", headers=auth_headers_2)
     assert response_second.status_code == 404

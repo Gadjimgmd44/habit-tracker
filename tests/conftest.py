@@ -41,9 +41,7 @@ async def engine():
 
 @pytest_asyncio.fixture
 async def db_session(engine):
-    session_local = async_sessionmaker(
-        bind=engine, class_=AsyncSession, expire_on_commit=False
-    )
+    session_local = async_sessionmaker(bind=engine, class_=AsyncSession, expire_on_commit=False)
     async with session_local() as session:
         yield session
     async with engine.begin() as conn:
@@ -70,9 +68,7 @@ async def auth_headers(client):
     email = f"user_{uuid4().hex[:8]}@example.com"
     password = "secret123"
 
-    await client.post(
-        "/api/v1/auth/register", json={"email": email, "password": password}
-    )
+    await client.post("/api/v1/auth/register", json={"email": email, "password": password})
     login_response = await client.post(
         "/api/v1/auth/login", data={"username": email, "password": password}
     )
@@ -85,9 +81,7 @@ async def auth_headers_2(client):
     email = f"user_2{uuid4().hex[:8]}@example.com"
     password = "secret123"
 
-    await client.post(
-        "/api/v1/auth/register", json={"email": email, "password": password}
-    )
+    await client.post("/api/v1/auth/register", json={"email": email, "password": password})
     login_response = await client.post(
         "/api/v1/auth/login", data={"username": email, "password": password}
     )
@@ -97,4 +91,4 @@ async def auth_headers_2(client):
 
 @pytest.fixture
 def today_name():
-    return DAY_ORDER[date.today().weekday()] # noqa: DTZ011
+    return DAY_ORDER[date.today().weekday()]  # noqa: DTZ011

@@ -93,9 +93,7 @@ async def test_complete_habit(client, today_name, auth_headers):
         headers=auth_headers,
     )
     habit_id = create_response.json()["id"]
-    response = await client.post(
-        f"/api/v1/habits/{habit_id}/complete", headers=auth_headers
-    )
+    response = await client.post(f"/api/v1/habits/{habit_id}/complete", headers=auth_headers)
 
     assert response.status_code == 201
     data = response.json()
@@ -112,9 +110,7 @@ async def test_complete_wrong_day(client, today_name, auth_headers):
     )
     habit_id = create_response.json()["id"]
 
-    response = await client.post(
-        f"/api/v1/habits/{habit_id}/complete", headers=auth_headers
-    )
+    response = await client.post(f"/api/v1/habits/{habit_id}/complete", headers=auth_headers)
 
     assert response.status_code == 400
     assert "not scheduled" in response.json()["detail"].lower()
@@ -138,9 +134,7 @@ async def test_uncomplete_habit(client, today_name, auth_headers):
     )
     assert delete_response.status_code == 204
 
-    stats_response = await client.get(
-        f"/api/v1/habits/{habit_id}/stats", headers=auth_headers
-    )
+    stats_response = await client.get(f"/api/v1/habits/{habit_id}/stats", headers=auth_headers)
     assert stats_response.status_code == 200
 
     stats = stats_response.json()
@@ -156,9 +150,7 @@ async def test_uncomplete_no_log(client, today_name, auth_headers):
     )
     habit_id = create_response.json()["id"]
 
-    response = await client.delete(
-        f"/api/v1/habits/{habit_id}/complete", headers=auth_headers
-    )
+    response = await client.delete(f"/api/v1/habits/{habit_id}/complete", headers=auth_headers)
 
     assert response.status_code == 404
     assert "no completion log" in response.json()["detail"].lower()
@@ -172,9 +164,7 @@ async def test_stats_fields(client, today_name, auth_headers):
     )
     habit_id = create_response.json()["id"]
 
-    response = await client.get(
-        f"/api/v1/habits/{habit_id}/stats", headers=auth_headers
-    )
+    response = await client.get(f"/api/v1/habits/{habit_id}/stats", headers=auth_headers)
 
     assert response.status_code == 200
     data = response.json()

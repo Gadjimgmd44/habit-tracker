@@ -23,16 +23,12 @@ async def register_user(session: AsyncSession, user: UserCreate) -> User:
         raise EmailAlreadyExists(f"Email {user.email} already registered") from None
 
 
-async def authenticate_user(
-    session: AsyncSession, email: str, password: str
-) -> User | None:
+async def authenticate_user(session: AsyncSession, email: str, password: str) -> User | None:
     """Verify credentials. Returns User on success, None otherwise."""
     existing_user = await get_user_by_email(session, email)
     if existing_user is None:
         verify_password(password, DUMMY_HASH)
         return None
-    if not verify_password(
-        plain_password=password, hashed_password=existing_user.hashed_password
-    ):
+    if not verify_password(plain_password=password, hashed_password=existing_user.hashed_password):
         return None
     return existing_user

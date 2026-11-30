@@ -11,16 +11,14 @@ class HabitLog(Base):
     __tablename__ = "habit_logs"
 
     id: Mapped[int] = mapped_column(primary_key=True)
-    habit_id: Mapped[UUID] = mapped_column(
-        ForeignKey("habits.id", ondelete="CASCADE"), index=True
-    )
+    habit_id: Mapped[UUID] = mapped_column(ForeignKey("habits.id", ondelete="CASCADE"), index=True)
     completed_at: Mapped[date] = mapped_column(Date)
 
     __table_args__ = (
-    UniqueConstraint(
-        "habit_id",
-        "completed_at",
-        name="uq_habit_logs_habit_id_completed_at",
-    ),
-)
+        UniqueConstraint(
+            "habit_id",
+            "completed_at",
+            name="uq_habit_logs_habit_id_completed_at",
+        ),
+    )
     habit: Mapped["Habit"] = relationship(back_populates="logs")

@@ -8,9 +8,7 @@ from app.repositories import habit as habit_repo
 from app.schemas.habit import HabitCreate, HabitUpdate
 
 
-async def create_habit(
-    session: AsyncSession, data: HabitCreate, user_id: UUID
-) -> Habit:
+async def create_habit(session: AsyncSession, data: HabitCreate, user_id: UUID) -> Habit:
     """Create a habit for the given user."""
     return await habit_repo.create_habit(
         session=session,
@@ -21,9 +19,7 @@ async def create_habit(
     )
 
 
-async def get_habit(
-    session: AsyncSession, habit_id: UUID, user_id: UUID
-) -> Habit:
+async def get_habit(session: AsyncSession, habit_id: UUID, user_id: UUID) -> Habit:
     """Gets a habit by its id. Throws NotFoundException if the habit is not found"""
     habit = await habit_repo.get_habit_by_id(session=session, habit_id=habit_id, user_id=user_id)
     if habit is None:
@@ -44,11 +40,7 @@ async def update_habit(
     return await habit_repo.update_habit(session=session, habit=habit, data=data)
 
 
-async def delete_habit(
-    session: AsyncSession, habit_id: UUID, user_id: UUID
-) -> None:
+async def delete_habit(session: AsyncSession, habit_id: UUID, user_id: UUID) -> None:
     """Delete habit for the given user"""
-    habit = await get_habit(
-        session=session, habit_id=habit_id, user_id=user_id
-    )
+    habit = await get_habit(session=session, habit_id=habit_id, user_id=user_id)
     await habit_repo.delete_habit(session=session, habit=habit)

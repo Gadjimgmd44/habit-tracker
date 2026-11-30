@@ -47,9 +47,7 @@ async def create_habit(
     current_user: User = Depends(get_current_user),
 ) -> HabitRead:
     """Create a new habit for the current user."""
-    habit = await habit_service.create_habit(
-        session=session, data=data, user_id=current_user.id
-    )
+    habit = await habit_service.create_habit(session=session, data=data, user_id=current_user.id)
     return HabitRead.model_validate(habit)
 
 
@@ -70,9 +68,7 @@ async def get_one_habit(
             session=session, habit_id=habit_id, user_id=current_user.id
         )
     except NotFoundException as e:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND, detail=str(e)
-        ) from None
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(e)) from None
     return HabitRead.model_validate(habit)
 
 
@@ -94,9 +90,7 @@ async def update_habit(
             session=session, data=data, habit_id=habit_id, user_id=current_user.id
         )
     except NotFoundException as e:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND, detail=str(e)
-        ) from None
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(e)) from None
     return HabitRead.model_validate(habit)
 
 
@@ -116,9 +110,7 @@ async def delete_habit(
             session=session, habit_id=habit_id, user_id=current_user.id
         )
     except NotFoundException as e:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND, detail=str(e)
-        ) from None
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(e)) from None
 
 
 @router.post(
@@ -136,17 +128,11 @@ async def complete_habit_endpoint(
             session=session, habit_id=habit_id, user_id=current_user.id
         )
     except NotFoundException as e:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND, detail=str(e)
-        ) from None
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(e)) from None
     except AlreadyCompletedException as e:
-        raise HTTPException(
-            status_code=status.HTTP_409_CONFLICT, detail=str(e)
-        ) from None
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail=str(e)) from None
     except NotScheduledTodayException as e:
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST, detail=str(e)
-        ) from None
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e)) from None
     return await habit_log_service.get_habit_stats(
         session=session, habit_id=habit_id, user_id=current_user.id
     )
@@ -163,14 +149,10 @@ async def delete_habit_complete(
             session=session, habit_id=habit_id, user_id=current_user.id
         )
     except NotFoundException as e:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND, detail=str(e)
-        ) from None
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(e)) from None
 
 
-@router.get(
-    "/{habit_id}/stats", status_code=status.HTTP_200_OK, response_model=HabitStats
-)
+@router.get("/{habit_id}/stats", status_code=status.HTTP_200_OK, response_model=HabitStats)
 async def get_habit_stats(
     habit_id: UUID,
     current_user: User = Depends(get_current_user),
@@ -181,7 +163,5 @@ async def get_habit_stats(
             session=session, habit_id=habit_id, user_id=current_user.id
         )
     except NotFoundException as e:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND, detail=str(e)
-        ) from None
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(e)) from None
     return habit_stat

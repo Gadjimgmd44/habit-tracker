@@ -16,7 +16,9 @@ class User(Base):
     created_at: Mapped[datetime] = mapped_column(server_default=func.now())
     is_active: Mapped[bool] = mapped_column(default=True, server_default=true())
 
-    habits: Mapped[list["Habit"]] = relationship(back_populates="user", cascade="all, delete-orphan")
+    habits: Mapped[list["Habit"]] = relationship(
+        back_populates="user", cascade="all, delete-orphan"
+    )
 
     def __repr__(self) -> str:
         return f"<User id={self.id!r} email={self.email!r}>"
